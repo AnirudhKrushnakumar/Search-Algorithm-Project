@@ -12,23 +12,27 @@ def load_inventory(filename):
 
 
 def linear_search(records, target_id):
+    comparisons = 0
     for record in records:
+        comparisons += 1
         if record["id"] == target_id:
-            return record
-    return None
+            return record, comparisons
+    return None, comparisons
 
 
 def binary_search(sorted_records, target_id):
+    comparisons = 0
     left, right = 0, len(sorted_records) - 1
     while left <= right:
         mid = (left + right) // 2
+        comparisons += 1
         if sorted_records[mid]["id"] == target_id:
-            return sorted_records[mid]
+            return sorted_records[mid], comparisons
         elif sorted_records[mid]["id"] < target_id:
             left = mid + 1
         else:
             right = mid - 1
-    return None
+    return None, comparisons
 
 
 def main():
@@ -57,19 +61,20 @@ def main():
         choice = input("Enter your choice (1 or 2): ").strip()
 
         if choice == "1":
-            result = linear_search(inventory, target_id)
+            result, comparisons = linear_search(inventory, target_id)
         elif choice == "2":
-            result = binary_search(sorted_records, target_id)
+            result, comparisons = binary_search(sorted_records, target_id)
         else:
             print("Invalid choice. Please select 1 or 2.")
             continue
 
         if result is not None:
             print("\n=-=-= Equipment found =-=-=")
-            print(f"ID:         {result['id']}")
-            print(f"Item Name:  {result['item_name']}")
-            print(f"Category:   {result['category']}")
-            print(f"Location:   {result['location']}")
+            print(f"ID:             {result['id']}")
+            print(f"Item Name:      {result['item_name']}")
+            print(f"Category:       {result['category']}")
+            print(f"Location:       {result['location']}")
+            print(f"Comparisons:    {comparisons}")
         else:
             print(f"\n No equipment found with the given ID ({target_id}).")
 
